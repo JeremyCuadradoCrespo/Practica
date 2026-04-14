@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo E-commerce Modular</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>TechStore Modular</h1>
+        <div>
+            🛒 Carrito: <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <main class="products-container" id="products-list">
+            </main>
+
+        <aside class="cart-container">
+            <h2>Tu Pedido</h2>
+            <div id="cart-items">
+                <p>El carrito está vacío.</p>
+            </div>
+            <div class="cart-total">
+                Total: $<span id="total-price">0.00</span>
+            </div>
+            <button id="checkout-btn" style="margin-top: 1rem; background-color: #27ae60;">Finalizar Compra</button>
+        </aside>
+    </div>
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            
+            <div id="payment-form-container">
+                <h2>Finalizar Pago</h2>
+                <p>Total a cobrar: <strong>$<span id="modal-total">0.00</span></strong></p>
+                
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label>Nombre en la tarjeta</label>
+                        <input type="text" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de tarjeta</label>
+                        <input type="text" placeholder="0000 0000 0000 0000" pattern="\d{16}" title="Ingresa 16 dígitos" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Vencimiento</label>
+                            <input type="text" placeholder="MM/AA" pattern="\d{2}/\d{2}" title="Formato: MM/AA" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVC</label>
+                            <input type="text" placeholder="123" pattern="\d{3}" title="3 dígitos" required>
+                        </div>
+                    </div>
+                    <button type="submit" id="pay-btn">Pagar Ahora</button>
+                </form>
+            </div>
+
+            <div id="payment-processing" class="hidden text-center">
+                <div class="spinner"></div>
+                <h3>Procesando pago de forma segura...</h3>
+                <p>Por favor, no cierres esta ventana.</p>
+            </div>
+
+            <div id="payment-success" class="hidden text-center">
+                <div class="success-icon">
+                    <img src="/media/confirmacion.png" alt="" class="success-image">
+                </div>
+                <h3>¡Pago Completado!</h3>
+                <p>Tu pedido ha sido procesado con éxito.</p>
+                <button id="close-success-btn">Volver a la tienda</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
